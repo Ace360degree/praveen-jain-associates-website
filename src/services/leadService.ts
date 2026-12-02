@@ -35,6 +35,20 @@ export const submitLead = async (data: LeadData) => {
             utmCampaign: sessionStorage.getItem('utm_campaign') || '',
             utmTerm: sessionStorage.getItem('utm_term') || '',
             utmContent: sessionStorage.getItem('utm_content') || '',
+            service_name: data.serviceName,
+            source_type: data.sourceType,
+            form_name: data.formName,
+            cta_name: data.ctaName,
+            cta_location: data.ctaLocation,
+            page_title: document.title,
+            page_url: window.location.href,
+            page_path: window.location.pathname,
+            referrer_url: document.referrer,
+            utm_source: sessionStorage.getItem('utm_source') || '',
+            utm_medium: sessionStorage.getItem('utm_medium') || '',
+            utm_campaign: sessionStorage.getItem('utm_campaign') || '',
+            utm_term: sessionStorage.getItem('utm_term') || '',
+            utm_content: sessionStorage.getItem('utm_content') || '',
         };
 
         const API_BASE = import.meta.env.VITE_CMS_API_URL || 'http://localhost:5001/api';

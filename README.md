@@ -34,6 +34,8 @@ src/
 
 This website retrieves dynamic page content from the backend API provided by the **Praveen Jain & Associates Admin Panel**.
 
+The fixed `/contact-us` route loads the published `contact-us` CMS page and the public contact settings (`contact_phone`, `whatsapp_number`, `contact_email`, and `office_address`). The fixed `/privacy-policy` route can load the published `privacy-policy` page content while retaining its current layout; a draft, missing, invalid, or unavailable CMS page uses the existing static policy content. The `/photos-videos` route displays published gallery media from CMS or falls back to images already bundled with the Website and its existing introduction video. The `/consultation` hub route loads editable published CMS copy while retaining its current section layout and callback form; draft, missing, invalid, or unavailable CMS content uses the existing static page. Consultation service-detail pages remain code-managed. Gallery media is referenced by URL; no upload storage is configured. All Website WhatsApp links, including page-specific CTAs and prefilled messages, use the public `whatsapp_number` setting and fall back to the existing number when settings are unavailable. Existing fallback content, layout, and Contact Us lead forms remain in place.
+
 ## Related Repositories
 
 - Admin Panel – `praveen-jain-associates-admin`

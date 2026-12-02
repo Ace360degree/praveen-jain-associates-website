@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -212,7 +213,7 @@ function TdsTcsNoticeResolutionPage() {
                     </button>
                   </ConsultationModal>
 
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20I%20have%20received%20a%20TDS%2FTCS%20notice%20and%20need%20urgent%20CA%20assistance%20to%20resolve%20demand%20and%20file%20response."
                     target="_blank"
                     rel="noopener noreferrer"
@@ -220,7 +221,7 @@ function TdsTcsNoticeResolutionPage() {
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-600" />
                     Chat with CA on WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-muted-foreground pt-6 border-t border-slate-200">
@@ -547,14 +548,14 @@ function TdsTcsNoticeResolutionPage() {
                   >
                     <Phone className="h-5 w-5" /> Consult a CA Today
                   </a>
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20I%20need%20CA%20assistance%20to%20resolve%20my%20TDS%2FTCS%20notice."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-base font-semibold text-white hover:bg-white/20 transition-all"
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-400" /> WhatsApp Direct
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
             </div>

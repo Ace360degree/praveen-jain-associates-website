@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
@@ -239,14 +240,14 @@ function Hero() {
             >
               View Packages &amp; Pricing <ArrowRight className="h-4 w-4" />
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 px-5 py-3 font-semibold text-[#128C7E] transition-all hover:bg-[#25D366]/20"
             >
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -573,14 +574,14 @@ function AudienceSection() {
               <p className="text-sm text-white/70">Client Rating</p>
               <p className="text-2xl font-bold">5/5</p>
             </div>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-ink"
             >
               <MessageCircle className="h-4 w-4" /> Consult a CA Today
-            </a>
+            </WhatsAppLink>
           </div>
         </aside>
       </div>
@@ -631,14 +632,14 @@ function TrustSection() {
               <p className="text-sm text-white/70">Client Rating</p>
               <p className="text-2xl font-bold">5/5</p>
             </div>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-ink"
             >
               <MessageCircle className="h-4 w-4" /> Consult a CA Today
-            </a>
+            </WhatsAppLink>
           </div>
         </aside>
       </div>
@@ -694,14 +695,14 @@ function FinalCTASection() {
             >
               View Packages &amp; Pricing <ArrowRight className="h-4 w-4" />
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-semibold text-white shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5"
             >
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
       </div>

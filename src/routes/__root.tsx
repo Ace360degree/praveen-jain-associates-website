@@ -6,10 +6,13 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
 import appCss from "../styles.css?url";
 import { BackToTop } from "@/components/site/BackToTop";
+import { useCMSPublicSettings } from "@/hooks/useCMSPublicSettings";
 
 function NotFoundComponent() {
   return (
@@ -73,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
+      { title: "Praveen J & Associates" },
       { name: "description", content: "Lovable Generated Project" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Lovable App" },
@@ -120,8 +123,54 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SiteBrandingMetadata />
       <Outlet />
       <BackToTop />
     </QueryClientProvider>
   );
+}
+
+function SiteBrandingMetadata() {
+  const { data } = useCMSPublicSettings();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const previousSiteName = useRef<string | null>(null);
+  const originalFavicon = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (!data) return;
+    let title = document.title;
+    const defaultName = "Praveen J & Associates";
+    title = title.replaceAll(defaultName, data.branding.site_name);
+    if (previousSiteName.current && previousSiteName.current !== defaultName) {
+      title = title.replaceAll(previousSiteName.current, data.branding.site_name);
+    }
+    if (!title.toLocaleLowerCase().includes(data.branding.site_name.toLocaleLowerCase())) {
+      document.title = `${title} | ${data.branding.site_name}`;
+    } else {
+      document.title = title;
+    }
+    previousSiteName.current = data.branding.site_name;
+  }, [data?.branding.site_name, pathname]);
+
+  useEffect(() => {
+    if (!data) return;
+    let favicon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+    if (originalFavicon.current === undefined) {
+      originalFavicon.current = favicon?.getAttribute("href") ?? null;
+    }
+    if (data.branding.favicon_url) {
+      if (!favicon) {
+        favicon = document.createElement("link");
+        favicon.rel = "icon";
+        document.head.append(favicon);
+      }
+      favicon.href = data.branding.favicon_url;
+    } else if (favicon && originalFavicon.current) {
+      favicon.href = originalFavicon.current;
+    } else if (favicon) {
+      favicon.remove();
+    }
+  }, [data?.branding.favicon_url]);
+
+  return null;
 }

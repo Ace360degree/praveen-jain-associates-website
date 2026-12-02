@@ -11,6 +11,10 @@ interface ServiceHeroFormProps {
     formName?: string;
     ctaLocation?: string;
     pattern?: "A" | "B";
+    namePlaceholder?: string;
+    phonePlaceholder?: string;
+    emailPlaceholder?: string;
+    privacyNote?: string;
 }
 
 export function ServiceHeroForm({
@@ -20,7 +24,11 @@ export function ServiceHeroForm({
     ctaText = "Request Callback",
     formName = "Service Hero Form",
     ctaLocation = "Hero Section",
-    pattern = "A"
+    pattern = "A",
+    namePlaceholder = "Full Name",
+    phonePlaceholder = "Mobile Number",
+    emailPlaceholder = "Email",
+    privacyNote = "No spam. 100% confidential."
 }: ServiceHeroFormProps) {
     const [form, setForm] = useState({ name: "", phone: "", email: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,7 +89,7 @@ export function ServiceHeroForm({
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Full Name"
+                    placeholder={namePlaceholder}
                     className={pattern === "B" ? "h-11 rounded-xl border border-border px-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" : "w-full rounded-lg border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand/30 text-ink"}
                 />
                 <input
@@ -89,7 +97,7 @@ export function ServiceHeroForm({
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="Mobile Number"
+                    placeholder={phonePlaceholder}
                     className={pattern === "B" ? "h-11 rounded-xl border border-border px-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" : "w-full rounded-lg border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand/30 text-ink"}
                 />
                 <input
@@ -97,7 +105,7 @@ export function ServiceHeroForm({
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="Email"
+                    placeholder={emailPlaceholder}
                     className={pattern === "B" ? "h-11 rounded-xl border border-border px-4 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" : "w-full rounded-lg border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand/30 text-ink"}
                 />
                 <button
@@ -107,7 +115,7 @@ export function ServiceHeroForm({
                 >
                     {isSubmitting ? "Submitting..." : ctaText} {!isSubmitting && <ArrowRight className="h-4 w-4" />}
                 </button>
-                <p className={pattern === "B" ? "text-center text-xs text-muted-foreground" : "text-xs text-muted-foreground text-center"}>No spam. 100% confidential.</p>
+                <p className={pattern === "B" ? "text-center text-xs text-muted-foreground" : "text-xs text-muted-foreground text-center"}>{privacyNote}</p>
             </form>
         </div>
     );

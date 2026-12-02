@@ -86,6 +86,7 @@ import { Route as OurFullPackagesServicesRouteImport } from './routes/our-full-p
 import { Route as PartnershipFirmRouteImport } from './routes/partnership-firm'
 import { Route as PartnershipFirmRegistrationServicesRouteImport } from './routes/partnership-firm-registration-services'
 import { Route as PersonalAccountingServicesRouteImport } from './routes/personal-accounting-services'
+import { Route as PhotosVideosRouteImport } from './routes/photos-videos'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PrivateLimitedCompanyRouteImport } from './routes/private-limited-company'
 import { Route as PrivateLimitedCompanyFormationRouteImport } from './routes/private-limited-company-formation'
@@ -574,6 +575,11 @@ const PersonalAccountingServicesRoute =
     path: '/personal-accounting-services',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PhotosVideosRoute = PhotosVideosRouteImport.update({
+  id: '/photos-videos',
+  path: '/photos-videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -982,6 +988,7 @@ export interface FileRoutesByFullPath {
   '/partnership-firm': typeof PartnershipFirmRoute
   '/partnership-firm-registration-services': typeof PartnershipFirmRegistrationServicesRoute
   '/personal-accounting-services': typeof PersonalAccountingServicesRoute
+  '/photos-videos': typeof PhotosVideosRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-limited-company': typeof PrivateLimitedCompanyRoute
   '/private-limited-company-formation': typeof PrivateLimitedCompanyFormationRoute
@@ -1112,6 +1119,7 @@ export interface FileRoutesByTo {
   '/partnership-firm': typeof PartnershipFirmRoute
   '/partnership-firm-registration-services': typeof PartnershipFirmRegistrationServicesRoute
   '/personal-accounting-services': typeof PersonalAccountingServicesRoute
+  '/photos-videos': typeof PhotosVideosRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-limited-company': typeof PrivateLimitedCompanyRoute
   '/private-limited-company-formation': typeof PrivateLimitedCompanyFormationRoute
@@ -1252,6 +1260,7 @@ export interface FileRoutesById {
   '/partnership-firm': typeof PartnershipFirmRoute
   '/partnership-firm-registration-services': typeof PartnershipFirmRegistrationServicesRoute
   '/personal-accounting-services': typeof PersonalAccountingServicesRoute
+  '/photos-videos': typeof PhotosVideosRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/private-limited-company': typeof PrivateLimitedCompanyRoute
   '/private-limited-company-formation': typeof PrivateLimitedCompanyFormationRoute
@@ -1393,6 +1402,7 @@ export interface FileRouteTypes {
     | '/partnership-firm'
     | '/partnership-firm-registration-services'
     | '/personal-accounting-services'
+    | '/photos-videos'
     | '/privacy-policy'
     | '/private-limited-company'
     | '/private-limited-company-formation'
@@ -1523,6 +1533,7 @@ export interface FileRouteTypes {
     | '/partnership-firm'
     | '/partnership-firm-registration-services'
     | '/personal-accounting-services'
+    | '/photos-videos'
     | '/privacy-policy'
     | '/private-limited-company'
     | '/private-limited-company-formation'
@@ -1662,6 +1673,7 @@ export interface FileRouteTypes {
     | '/partnership-firm'
     | '/partnership-firm-registration-services'
     | '/personal-accounting-services'
+    | '/photos-videos'
     | '/privacy-policy'
     | '/private-limited-company'
     | '/private-limited-company-formation'
@@ -1802,6 +1814,7 @@ export interface RootRouteChildren {
   PartnershipFirmRoute: typeof PartnershipFirmRoute
   PartnershipFirmRegistrationServicesRoute: typeof PartnershipFirmRegistrationServicesRoute
   PersonalAccountingServicesRoute: typeof PersonalAccountingServicesRoute
+  PhotosVideosRoute: typeof PhotosVideosRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PrivateLimitedCompanyRoute: typeof PrivateLimitedCompanyRoute
   PrivateLimitedCompanyFormationRoute: typeof PrivateLimitedCompanyFormationRoute
@@ -2382,6 +2395,13 @@ declare module '@tanstack/react-router' {
       path: '/personal-accounting-services'
       fullPath: '/personal-accounting-services'
       preLoaderRoute: typeof PersonalAccountingServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photos-videos': {
+      id: '/photos-videos'
+      path: '/photos-videos'
+      fullPath: '/photos-videos'
+      preLoaderRoute: typeof PhotosVideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -3035,6 +3055,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnershipFirmRegistrationServicesRoute:
     PartnershipFirmRegistrationServicesRoute,
   PersonalAccountingServicesRoute: PersonalAccountingServicesRoute,
+  PhotosVideosRoute: PhotosVideosRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PrivateLimitedCompanyRoute: PrivateLimitedCompanyRoute,
   PrivateLimitedCompanyFormationRoute: PrivateLimitedCompanyFormationRoute,

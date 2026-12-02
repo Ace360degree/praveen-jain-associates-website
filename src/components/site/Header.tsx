@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Phone, Menu, X, ChevronDown, ChevronRight, ArrowRight } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -6,6 +7,8 @@ import { CONSULTATION_SERVICES } from "@/data/consultationServices";
 import { COMPLIANCE_BUNDLES } from "@/data/compliancePackages";
 import { ConsultationModal } from "@/components/site/ConsultationModal";
 import { HEADER_MENU } from "@/data/navigationMenu";
+import { DEFAULT_PUBLIC_BRANDING_SETTINGS } from "@/types/branding";
+import { useCMSPublicSettings } from "@/hooks/useCMSPublicSettings";
 function Link({ to, params, ...props }: { to: string; params?: Record<string, string | number>;[key: string]: any }) {
   let href = to;
   if (params) {
@@ -175,6 +178,8 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
   const [compOpen, setCompOpen] = useState(false);
+  const { data: publicSettings } = useCMSPublicSettings();
+  const branding = publicSettings?.branding ?? DEFAULT_PUBLIC_BRANDING_SETTINGS;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -189,8 +194,17 @@ export function Header() {
     >
       <div className="container mx-auto px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-4">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-2 shrink-0">
-          <img src={logo} alt="Praveen J & Associates" className={`transition-all object-contain ${scrolled ? "h-8 sm:h-9" : "h-9 sm:h-11"}`} />
+        <a href="/" aria-label={branding.site_name} className="flex items-center gap-2 shrink-0">
+          <img
+            src={branding.site_logo_url || logo}
+            alt={branding.site_name}
+            className="transition-all object-contain max-w-full h-[var(--header-logo-mobile-height)] sm:h-[var(--header-logo-height)]"
+            style={{
+              "--header-logo-height": `${scrolled ? branding.header_logo_scrolled_height : branding.header_logo_height}px`,
+              "--header-logo-mobile-height": `${scrolled ? branding.header_logo_scrolled_mobile_height : branding.header_logo_mobile_height}px`,
+              maxWidth: `${branding.header_logo_max_width}px`,
+            } as CSSProperties}
+          />
         </a>
 
         {/* Desktop nav */}

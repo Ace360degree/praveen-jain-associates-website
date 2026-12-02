@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import React, { useState } from "react";
 import { ServiceHeroForm } from "@/components/site/ServiceHeroForm";
 import { 
@@ -63,14 +64,14 @@ export const DynamicBlockRenderer: React.FC<DynamicBlockRendererProps> = ({ bloc
                       >
                         {block.data.primaryCtaText || "Request Callback"} <ArrowRight className="h-4 w-4" />
                       </a>
-                      <a
+                      <WhatsAppLink
                         href="https://wa.me/918169887643"
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366]/10 text-[#128C7E] px-6 py-3 font-semibold hover:bg-[#25D366]/20 transition-all text-center"
                       >
                         <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-                      </a>
+                      </WhatsAppLink>
                     </div>
 
                     <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">

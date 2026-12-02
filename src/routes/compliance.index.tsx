@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, Briefcase, Users, Landmark, Layers, ShieldCheck, Star, MessageCircle } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -83,9 +84,9 @@ function ComplianceHub() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl min-w-0 box-border">
             <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold break-words">Not sure which bundle fits?</h2>
             <p className="mt-2 text-white/90">Talk to a CA — we'll recommend the right solution for your business.</p>
-            <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white text-brand px-6 py-3 font-semibold shadow-lg hover:scale-105 transition-transform">
+            <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white text-brand px-6 py-3 font-semibold shadow-lg hover:scale-105 transition-transform">
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
         </section>
       </main>

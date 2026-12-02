@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -216,7 +217,7 @@ function TdsOnPropertySection194iaPage() {
                     </button>
                   </ConsultationModal>
 
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20I%20need%20expert%20CA%20support%20for%20Section%20194IA%20TDS%20on%20property%20and%20Form%2026QB%20filing."
                     target="_blank"
                     rel="noopener noreferrer"
@@ -224,7 +225,7 @@ function TdsOnPropertySection194iaPage() {
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-600" />
                     Chat with CA on WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-muted-foreground pt-6 border-t border-slate-200">

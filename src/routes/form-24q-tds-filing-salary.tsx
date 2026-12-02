@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServiceHeroForm } from "@/components/site/ServiceHeroForm";
 import { useState } from "react";
@@ -187,14 +188,14 @@ function Form24QPage() {
                     {SERVICE_DATA.primaryCta} <ArrowRight className="h-4 w-4" />
                   </button>
                 </ConsultationModal>
-                <a
+                <WhatsAppLink
                   href="https://wa.me/918169887643"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 text-[#128C7E] px-5 py-3 font-semibold hover:bg-[#25D366]/20 transition-all"
                 >
                   <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
               <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">

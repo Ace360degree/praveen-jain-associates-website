@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -222,7 +223,7 @@ function TdsOnRentNriSection195Page() {
                     </button>
                   </ConsultationModal>
 
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20I%20am%20paying%20rent%20to%20an%20NRI%20landlord%20and%20need%20expert%20CA%20support%20for%20Section%20195%20TDS%20calculation%20and%20Form%2027Q%20filing."
                     target="_blank"
                     rel="noopener noreferrer"
@@ -230,7 +231,7 @@ function TdsOnRentNriSection195Page() {
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-600" />
                     Chat with CA on WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-muted-foreground pt-6 border-t border-slate-200">
@@ -623,14 +624,14 @@ function TdsOnRentNriSection195Page() {
                   >
                     <Phone className="h-5 w-5" /> Consult a CA Today
                   </a>
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20I%20need%20CA%20assistance%20for%20TDS%20on%20Rent%20paid%20to%20NRI%20landlord."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-base font-semibold text-white hover:bg-white/20 transition-all"
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-400" /> WhatsApp Direct
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -192,7 +193,7 @@ function TanRegistrationPage() {
                 </button>
               </ConsultationModal>
 
-              <a
+              <WhatsAppLink
                 href="https://wa.me/918169887643?text=Hi%2C%20I%20want%20to%20apply%20for%20a%20new%20TAN%20Registration."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -200,7 +201,7 @@ function TanRegistrationPage() {
               >
                 <MessageCircle className="h-5 w-5 text-emerald-600" />
                 Chat with CA on WhatsApp
-              </a>
+              </WhatsAppLink>
             </div>
 
             {/* Quick Feature Pills */}

@@ -1,3 +1,8 @@
+import {
+  buildWhatsAppHref,
+  usePublicWhatsAppNumber,
+  WhatsAppLink,
+} from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import {
@@ -171,6 +176,8 @@ function Breadcrumbs() {
 }
 
 function Hero({ b, form, setForm }: { b: ComplianceBundle; form: FormState; setForm: Dispatch<SetStateAction<FormState>> }) {
+  const whatsappNumber = usePublicWhatsAppNumber();
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-brand/5 via-white to-brand/5">
       <div className="container mx-auto grid gap-10 px-4 py-12 relative lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
@@ -185,9 +192,9 @@ function Hero({ b, form, setForm }: { b: ComplianceBundle; form: FormState; setF
             <a href="#packages" className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-lg shadow-brand/30 transition-all hover:bg-brand/90">
               View Company Packages <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 px-5 py-3 font-semibold text-[#128C7E] transition-all hover:bg-[#25D366]/20">
+            <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 px-5 py-3 font-semibold text-[#128C7E] transition-all hover:bg-[#25D366]/20">
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -206,8 +213,12 @@ function Hero({ b, form, setForm }: { b: ComplianceBundle; form: FormState; setF
             className="mt-5 space-y-3"
             onSubmit={(e) => {
               e.preventDefault();
-              const msg = "Hi, I'm interested in Private Limited Company compliance package.%0AName: " + form.name + "%0APhone: " + form.phone + "%0AEmail: " + form.email + "%0APreferred package: " + (form.pkg || "Not sure");
-              window.open("https://wa.me/918169887643?text=" + msg, "_blank");
+              const msg = `Hi, I'm interested in Private Limited Company compliance package.\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred package: ${form.pkg || "Not sure"}`;
+              const href = buildWhatsAppHref(
+                `https://wa.me/918169887643?text=${encodeURIComponent(msg)}`,
+                whatsappNumber
+              );
+              window.open(href, "_blank", "noopener,noreferrer");
             }}
           >
             <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full Name" className="w-full rounded-lg border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand/30" />
@@ -453,9 +464,9 @@ function AudienceSection() {
               <p className="text-sm text-white/70">Client Rating</p>
               <p className="text-2xl font-bold">5/5</p>
             </div>
-            <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-ink">
+            <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-ink">
               <MessageCircle className="h-4 w-4" /> Consult a CA Today
-            </a>
+            </WhatsAppLink>
           </div>
         </article>
       </div>
@@ -503,9 +514,9 @@ function FinalCTASection() {
             <a href="#packages" className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 font-semibold text-brand shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5">
               View Company Packages <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-semibold text-white shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5">
+            <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-semibold text-white shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5">
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
       </div>

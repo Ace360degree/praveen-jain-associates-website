@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -219,7 +220,7 @@ function TdsOnPropertyMultipleBuyersSellersPage() {
                     </button>
                   </ConsultationModal>
 
-                  <a
+                  <WhatsAppLink
                     href="https://wa.me/918169887643?text=Hi%2C%20we%20have%20multiple%20buyers%2Fsellers%20in%20our%20property%20deal%20and%20need%20expert%20CA%20support%20for%20multiple%20Form%2026QB%20filing."
                     target="_blank"
                     rel="noopener noreferrer"
@@ -227,7 +228,7 @@ function TdsOnPropertyMultipleBuyersSellersPage() {
                   >
                     <MessageCircle className="h-5 w-5 text-emerald-600" />
                     Chat with CA on WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-muted-foreground pt-6 border-t border-slate-200">

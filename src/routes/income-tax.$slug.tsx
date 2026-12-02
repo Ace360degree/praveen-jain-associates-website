@@ -1,3 +1,8 @@
+import {
+  buildWhatsAppHref,
+  usePublicWhatsAppNumber,
+  WhatsAppLink,
+} from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -213,6 +218,7 @@ function Breadcrumbs({ title }: { title: string }) {
 
 function Hero({ s }: { s: NonNullable<ReturnType<typeof getItrServiceBySlug>> }) {
   const [form, setForm] = useState({ name: "", phone: "", email: "" });
+  const whatsappNumber = usePublicWhatsAppNumber();
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-brand/5 via-white to-brand/5">
       <div className="container mx-auto px-4 py-12 lg:py-20 grid lg:grid-cols-2 gap-10 items-center relative">
@@ -232,14 +238,14 @@ function Hero({ s }: { s: NonNullable<ReturnType<typeof getItrServiceBySlug>> })
             >
               {s.heroFormCta ?? s.primaryCta} <ArrowRight className="h-4 w-4" />
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 text-[#128C7E] px-5 py-3 font-semibold hover:bg-[#25D366]/20 transition-all"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp CA
-            </a>
+            </WhatsAppLink>
           </div>
           <div className="mt-6 flex items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -262,8 +268,12 @@ function Hero({ s }: { s: NonNullable<ReturnType<typeof getItrServiceBySlug>> })
             className="mt-5 space-y-3"
             onSubmit={(e) => {
               e.preventDefault();
-              const msg = `Hi, I need help with ${s.title}.%0AName: ${form.name}%0APhone: ${form.phone}%0AEmail: ${form.email}`;
-              window.open(`https://wa.me/918169887643?text=${msg}`, "_blank");
+              const msg = `Hi, I need help with ${s.title}.\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}`;
+              const href = buildWhatsAppHref(
+                `https://wa.me/918169887643?text=${encodeURIComponent(msg)}`,
+                whatsappNumber
+              );
+              window.open(href, "_blank", "noopener,noreferrer");
             }}
           >
             <input
@@ -604,7 +614,7 @@ function FinalCTA({ s }: { s: NonNullable<ReturnType<typeof getItrServiceBySlug>
           >
             {s.finalCtaPrimary ?? s.primaryCta} <ArrowRight className="h-4 w-4" />
           </a>
-          <a
+          <WhatsAppLink
             href="https://wa.me/918169887643"
             target="_blank"
             rel="noreferrer"
@@ -612,7 +622,7 @@ function FinalCTA({ s }: { s: NonNullable<ReturnType<typeof getItrServiceBySlug>
           >
             <MessageCircle className="h-4 w-4" />{" "}
             {s.finalCtaSecondary ?? "Chat with CA on WhatsApp"}
-          </a>
+          </WhatsAppLink>
         </div>
       </div>
     </section>

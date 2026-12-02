@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServiceHeroForm } from "@/components/site/ServiceHeroForm";
 import { useState } from "react";
@@ -224,14 +225,14 @@ function Hero() {
             >
               Apply for Professional Tax Registration <ArrowRight className="h-4 w-4" />
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 px-5 py-3 font-semibold text-[#128C7E] transition-all hover:bg-[#25D366]/20"
             >
               <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -598,14 +599,14 @@ function FinalCTASection() {
             >
               Apply for Professional Tax Registration <ArrowRight className="h-4 w-4" />
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-[#28d46c] px-6 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
             >
               WhatsApp
-            </a>
+            </WhatsAppLink>
             {/* <a
               href="#lead"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0b1635] px-6 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"

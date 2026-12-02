@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -619,14 +620,14 @@ function ItHero() {
             >
               Talk to CA
             </a>
-            <a
+            <WhatsAppLink
               href="https://wa.me/918169887643"
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 sm:px-6 text-sm font-semibold text-white hover:opacity-90 transition text-center"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
 
@@ -1105,7 +1106,7 @@ function ItFinalCTA() {
             {" "}
             Book Consultation{" "}
           </a>{" "}
-          <a
+          <WhatsAppLink
             href="https://wa.me/918169887643"
             target="_blank"
             rel="noreferrer"
@@ -1113,7 +1114,7 @@ function ItFinalCTA() {
           >
             {" "}
             <MessageCircle className="h-4 w-4" /> WhatsApp{" "}
-          </a>{" "}
+          </WhatsAppLink>{" "}
         </div>{" "}
       </div>{" "}
     </section>

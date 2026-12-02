@@ -1,22 +1,39 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { useState } from "react";
 import { CheckCircle2, MessageCircle, Phone, Play, Sparkles, ArrowRight, ShieldCheck, Star } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import praveen_home from "@/assets/praveen-home.jpg";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { submitLead } from "@/services/leadService";
+import type { HeroHomepageContent } from "@/types/homepage";
 
 const SERVICES = ["ITR Filing", "GST", "TDS", "MCA/ROC", "Registration", "Accounting", "Consultation"];
+const DEFAULT_VIDEO_URL = "https://www.youtube.com/embed/bpllR6l2A5s?si=EOZ4d4GvSjsPz4yj";
 
-export function Hero() {
+export function Hero({ content }: { content?: HeroHomepageContent } = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", service: "" });
   const navigate = useNavigate();
+  const imageSrc = content?.imageRef || praveen_home;
+  const videoUrl = new URL(content?.videoUrl || DEFAULT_VIDEO_URL);
+  videoUrl.searchParams.set("autoplay", "1");
+  const bulletPoints = content?.bulletPoints ?? [
+    "Registration se leke annual compliance tak – end-to-end support",
+    "Startups, business owners aur professionals ka trusted partner"
+  ];
+  const trustMetrics = content?.trustMetrics ?? [
+    { value: "5/5", label: "Client Rating" },
+    { value: "1000+", label: "Businesses Served" },
+    { value: "Experienced", label: "Chartered Accountants" },
+    { value: "Pan India", label: "Online Support" }
+  ];
+  const metricIcons = [Star, CheckCircle2, ShieldCheck, ShieldCheck];
 
   const videoCardContent = (
     <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-soft bg-white p-2.5 sm:p-3 border border-border">
       <div className="relative aspect-[16/10] sm:aspect-[16/12] rounded-xl sm:rounded-2xl overflow-hidden bg-gradient-to-br from-brand-light to-white">
-        <img src={praveen_home} alt="CA Praveen Jain" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={imageSrc} alt={content?.imageAlt || "CA Praveen Jain"} className="absolute inset-0 w-full h-full object-cover" />
         <Dialog>
           <DialogTrigger asChild>
             <button className="absolute inset-0 m-auto h-12 w-12 sm:h-16 sm:w-16 rounded-full bg-white/70 backdrop-blur shadow-soft flex items-center justify-center hover:scale-110 transition-transform cursor-pointer" aria-label="Play video">
@@ -25,7 +42,7 @@ export function Hero() {
           </DialogTrigger>
           <DialogContent className="w-[95vw] sm:max-w-4xl p-0 border-none bg-transparent shadow-none">
             <div className="aspect-video w-full rounded-lg overflow-hidden bg-black">
-              <iframe className="w-full h-full" src="https://www.youtube.com/embed/bpllR6l2A5s?si=EOZ4d4GvSjsPz4yj&autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+              <iframe className="w-full h-full" src={videoUrl.toString()} title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
             </div>
           </DialogContent>
         </Dialog>
@@ -57,14 +74,14 @@ export function Hero() {
         <div className="lg:col-span-7 min-w-0">
           <div className="inline-flex max-w-full items-center gap-2 rounded-2xl sm:rounded-full bg-white border border-primary/20 px-3.5 py-1.5 text-xs font-semibold text-brand shadow-card leading-tight">
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate sm:whitespace-normal">Apna Business Start, Manage aur Grow Karein – Without Stress</span>
+            <span className="truncate sm:whitespace-normal">{content?.badge ?? "Apna Business Start, Manage aur Grow Karein – Without Stress"}</span>
           </div>
           <h1 className="mt-3.5 sm:mt-5 font-display text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] sm:leading-[1.05] text-foreground">
-            Tax, Compliance aur Business Setup –{" "}
-            <span className="text-brand block sm:inline">Sab Kuch Ek Jagah, Expert CA ke Saath</span>
+            {content?.heading ?? "Tax, Compliance aur Business Setup –"}{" "}
+            <span className="text-brand block sm:inline">{content?.highlightedText ?? "Sab Kuch Ek Jagah, Expert CA ke Saath"}</span>
           </h1>
           <p className="mt-3 sm:mt-5 text-xs sm:text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed">
-            Business start karna ho, GST handle karna ho ya tax planning karni ho — har step pe expert guidance milegi, bina confusion ke. Aap growth pe focus karein, compliance aur filings hum handle karenge.
+            {content?.description ?? "Business start karna ho, GST handle karna ho ya tax planning karni ho — har step pe expert guidance milegi, bina confusion ke. Aap growth pe focus karein, compliance aur filings hum handle karenge."}
           </p>
 
           {/* Mobile-only Video Card placement: comes FIRST right after heading/subtitle */}
@@ -73,30 +90,34 @@ export function Hero() {
           </div>
 
           <ul className="mt-4 space-y-2 text-xs sm:text-sm lg:text-base font-medium text-foreground/80">
-            <li className="flex items-start sm:items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 sm:mt-0" /> Registration se leke annual compliance tak – end-to-end support
-            </li>
-            <li className="flex items-start sm:items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 sm:mt-0" /> Startups, business owners aur professionals ka trusted partner
-            </li>
+            {bulletPoints.map((point) => (
+              <li key={point} className="flex items-start sm:items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 sm:mt-0" /> {point}
+              </li>
+            ))}
           </ul>
           <div className="mt-4 sm:mt-6 flex flex-wrap gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium">
-            <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 fill-amber-400 text-amber-400 shrink-0" /> 5/5 Client Rating</span>
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand shrink-0" /> 1000+ Businesses Served</span>
-            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-brand shrink-0" /> Experienced Chartered Accountants</span>
-            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-brand shrink-0" /> Pan India Online Support</span>
+            {trustMetrics.map((metric, index) => {
+              const MetricIcon = metricIcons[index % metricIcons.length];
+              return (
+                <span key={`${metric.value}-${metric.label}`} className="inline-flex items-center gap-1.5">
+                  <MetricIcon className={`h-4 w-4 shrink-0 ${index === 0 ? "fill-amber-400 text-amber-400" : "text-brand"}`} />
+                  {metric.value} {metric.label}
+                </span>
+              );
+            })}
           </div>
 
           {/* CTA Buttons */}
           <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 box-border w-full">
-            <a href="#lead" className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-gradient-red px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white shadow-soft hover:-translate-y-0.5 hover:shadow-lg transition-all w-full sm:w-auto text-center box-border">
-              Free Consultation Book Karein <ArrowRight className="h-4 w-4 shrink-0" />
+            <a href={content?.primaryCtaTarget || "#lead"} className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-gradient-red px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white shadow-soft hover:-translate-y-0.5 hover:shadow-lg transition-all w-full sm:w-auto text-center box-border">
+              {content?.primaryCtaLabel ?? "Free Consultation Book Karein"} <ArrowRight className="h-4 w-4 shrink-0" />
             </a>
-            <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white hover:opacity-90 transition w-full sm:w-auto text-center box-border">
-              <MessageCircle className="h-4 w-4 shrink-0" /> WhatsApp pe Baat Karein
-            </a>
-            <a href="#services" className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-white border border-border px-4 sm:px-6 text-xs sm:text-sm font-semibold text-foreground hover:border-primary hover:text-brand transition w-full sm:w-auto text-center box-border">
-              Services Explore Karein
+            <WhatsAppLink href={content?.whatsappTarget || "https://wa.me/918169887643"} target="_blank" rel="noreferrer" className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 sm:px-6 text-xs sm:text-sm font-semibold text-white hover:opacity-90 transition w-full sm:w-auto text-center box-border">
+              <MessageCircle className="h-4 w-4 shrink-0" /> {content?.whatsappCtaLabel ?? "WhatsApp pe Baat Karein"}
+            </WhatsAppLink>
+            <a href={content?.servicesTarget || "#services"} className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-white border border-border px-4 sm:px-6 text-xs sm:text-sm font-semibold text-foreground hover:border-primary hover:text-brand transition w-full sm:w-auto text-center box-border">
+              {content?.servicesCtaLabel ?? "Services Explore Karein"}
             </a>
           </div>
         </div>

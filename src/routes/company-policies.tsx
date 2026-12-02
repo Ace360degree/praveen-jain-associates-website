@@ -1,4 +1,5 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+﻿import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { createFileRoute } from "@tanstack/react-router";
 import type { AnchorHTMLAttributes } from "react";
 import {
   ArrowRight,
@@ -296,7 +297,7 @@ function CompanyPolicies() {
                 Contact Us
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
+              <WhatsAppLink
                 href="https://wa.me/918169887643"
                 target="_blank"
                 rel="noreferrer"
@@ -304,7 +305,7 @@ function CompanyPolicies() {
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat with Us on WhatsApp
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
         </section>

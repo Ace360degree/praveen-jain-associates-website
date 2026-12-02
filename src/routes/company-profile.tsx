@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer, FloatingWhatsApp } from "@/components/site/Footer";
@@ -46,9 +47,9 @@ function CompanyProfile() {
                 <a href="/consultation" className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-red px-8 text-base font-bold text-white shadow-soft hover:-translate-y-0.5 hover:shadow-lg transition-all w-full sm:w-auto">
                   Consult a CA Today <ArrowRight className="ml-2 h-5 w-5" />
                 </a>
-                <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex h-14 items-center justify-center rounded-full bg-[#25D366] px-8 text-base font-bold text-white shadow-soft hover:-translate-y-0.5 hover:opacity-90 transition-all w-full sm:w-auto">
+                <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex h-14 items-center justify-center rounded-full bg-[#25D366] px-8 text-base font-bold text-white shadow-soft hover:-translate-y-0.5 hover:opacity-90 transition-all w-full sm:w-auto">
                   <MessageCircle className="mr-2 h-5 w-5" /> Chat with Us on WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
             </FadeIn>
           </div>
@@ -314,9 +315,9 @@ function CompanyProfile() {
                 <a href="/consultation" className="inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-base font-bold text-brand shadow-lg hover:scale-105 transition-transform group">
                   <Phone className="mr-2 h-5 w-5" /> Consult a CA Today
                 </a>
-                <a href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex h-14 items-center justify-center rounded-full bg-black/20 border border-white/20 backdrop-blur px-8 text-base font-bold text-white hover:bg-black/30 transition-colors">
+                <WhatsAppLink href="https://wa.me/918169887643" target="_blank" rel="noreferrer" className="inline-flex h-14 items-center justify-center rounded-full bg-black/20 border border-white/20 backdrop-blur px-8 text-base font-bold text-white hover:bg-black/30 transition-colors">
                   <MessageCircle className="mr-2 h-5 w-5" /> Chat with Us on WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           </section>

@@ -1,3 +1,8 @@
+import {
+  buildWhatsAppHref,
+  usePublicWhatsAppNumber,
+  WhatsAppLink,
+} from "@/components/site/WhatsAppLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -84,6 +89,7 @@ export const Route = createFileRoute("/compliance/$slug")({
 
 function BundlePage() {
   const data = Route.useLoaderData() as any;
+  const whatsappNumber = usePublicWhatsAppNumber();
   if (data?.isCMS) {
     return (
       <div className="min-h-screen flex flex-col bg-white text-ink">
@@ -138,14 +144,14 @@ function BundlePage() {
                 >
                   View {b.entity} Packages <ArrowRight className="h-4 w-4" />
                 </a>
-                <a
+                <WhatsAppLink
                   href="https://wa.me/918169887643"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#25D366]/10 text-[#128C7E] px-6 py-3 font-semibold min-h-[48px] justify-center text-center hover:bg-[#25D366]/20 transition-all"
                 >
                   <MessageCircle className="h-4 w-4" /> WhatsApp CA
-                </a>
+                </WhatsAppLink>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
@@ -168,8 +174,12 @@ function BundlePage() {
                 className="mt-5 space-y-3"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  const msg = `Hi, I'm interested in ${b.entity} compliance bundle.%0AName: ${form.name}%0APhone: ${form.phone}%0AEmail: ${form.email}%0APreferred bundle: ${form.pkg || "Not sure"}`;
-                  window.open(`https://wa.me/918169887643?text=${msg}`, "_blank");
+                  const msg = `Hi, I'm interested in ${b.entity} compliance bundle.\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred bundle: ${form.pkg || "Not sure"}`;
+                  const href = buildWhatsAppHref(
+                    `https://wa.me/918169887643?text=${encodeURIComponent(msg)}`,
+                    whatsappNumber
+                  );
+                  window.open(href, "_blank", "noopener,noreferrer");
                 }}
               >
                 <input
@@ -410,14 +420,14 @@ function BundlePage() {
                 <p className="mt-4 text-white/85">
                   Affordable compliance support, GST guidance and tax help for small businesses.
                 </p>
-                <a
+                <WhatsAppLink
                   href="https://wa.me/918169887643"
                   target="_blank"
                   rel="noreferrer"
                   className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 font-semibold text-white shadow-md shadow-brand/30 transition-colors hover:bg-brand/90"
                 >
                   <MessageCircle className="h-4 w-4" /> Consult a CA Today
-                </a>
+                </WhatsAppLink>
               </aside>
             </div>
           </section>
@@ -522,14 +532,14 @@ function BundlePage() {
                 >
                   View {b.entity} Packages <ArrowRight className="h-4 w-4" />
                 </a>
-                <a
+                <WhatsAppLink
                   href="https://wa.me/918169887643"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3 font-semibold min-h-[48px] justify-center text-center text-white shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5"
                 >
                   <MessageCircle className="h-4 w-4" /> Chat with CA on WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           </div>
