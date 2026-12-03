@@ -16,6 +16,7 @@ import {
   normalizePublicBrandingSettings,
   type PublicSiteSettings,
 } from "@/types/branding";
+import { CMS_API_BASE } from "./cmsApiBase";
 
 export interface CMSPageBlock {
   id: string;
@@ -36,11 +37,9 @@ export interface CMSPage {
   blocks_json: CMSPageBlock[];
 }
 
-const API_BASE = import.meta.env.VITE_CMS_API_URL || 'http://localhost:5001/api';
-
 export const getCMSPageBySlug = async (slug: string): Promise<CMSPage | null> => {
   try {
-    const response = await fetch(`${API_BASE}/pages/slug/${slug}`);
+    const response = await fetch(`${CMS_API_BASE}/pages/slug/${slug}`);
     if (!response.ok) return null;
     const data: unknown = await response.json();
     if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
@@ -110,7 +109,7 @@ export const getCMSBrandingSettings = async () => {
 
 export const getCMSPublicSettings = async (): Promise<PublicSiteSettings> => {
   try {
-    const response = await fetch(`${API_BASE}/settings/public`);
+    const response = await fetch(`${CMS_API_BASE}/settings/public`);
     if (!response.ok) return { contact: {}, branding: DEFAULT_PUBLIC_BRANDING_SETTINGS };
     const settings = await response.json();
     return {
