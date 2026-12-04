@@ -45,7 +45,18 @@ const renderHomepageSection = (block: CMSHomepageSection) => {
 };
 
 export const Route = createFileRoute("/")({
-  loader: async () => getCMSHomepage(),
+  loader: async () => {
+    try {
+      const homepage = await getCMSHomepage();
+      if (!homepage) {
+        console.warn("[homepage] No valid published CMS homepage; using bundled sections.");
+      }
+      return homepage;
+    } catch (error) {
+      console.error("[homepage] CMS loader failed; using bundled sections.", error);
+      return null;
+    }
+  },
   head: ({ loaderData }) => ({
     meta: [
       {
@@ -67,6 +78,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Index,
+  errorComponent: HomepageError,
 });
 
 function Index() {
@@ -76,11 +88,20 @@ function Index() {
     .slice()
     .sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
 
+  return <HomepageContent sections={sections} />;
+}
+
+function HomepageError({ error }: { error: Error }) {
+  console.error("[homepage] Route rendering failed; using bundled sections.", error);
+  return <HomepageContent />;
+}
+
+function HomepageContent({ sections }: { sections?: CMSHomepageSection[] }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        {sections
+        {sections !== undefined
           ? sections.map((block) => <div key={block.id}>{renderHomepageSection(block)}</div>)
           : (
             <>
