@@ -16,6 +16,10 @@ import {
   normalizePublicBrandingSettings,
   type PublicSiteSettings,
 } from "@/types/branding";
+import {
+  DEFAULT_PUBLIC_SOCIAL_LINKS,
+  normalizePublicSocialLinks,
+} from "@/types/socialLinks";
 import { CMS_API_BASE } from "./cmsApiBase";
 
 export interface CMSPageBlock {
@@ -110,14 +114,25 @@ export const getCMSBrandingSettings = async () => {
 export const getCMSPublicSettings = async (): Promise<PublicSiteSettings> => {
   try {
     const response = await fetch(`${CMS_API_BASE}/settings/public`);
-    if (!response.ok) return { contact: {}, branding: DEFAULT_PUBLIC_BRANDING_SETTINGS };
+    if (!response.ok) {
+      return {
+        contact: {},
+        branding: DEFAULT_PUBLIC_BRANDING_SETTINGS,
+        social: DEFAULT_PUBLIC_SOCIAL_LINKS,
+      };
+    }
     const settings = await response.json();
     return {
       contact: normalizePublicContactSettings(settings),
       branding: normalizePublicBrandingSettings(settings),
+      social: normalizePublicSocialLinks(settings),
     };
   } catch (error) {
     console.error("Error fetching public site settings:", error);
-    return { contact: {}, branding: DEFAULT_PUBLIC_BRANDING_SETTINGS };
+    return {
+      contact: {},
+      branding: DEFAULT_PUBLIC_BRANDING_SETTINGS,
+      social: DEFAULT_PUBLIC_SOCIAL_LINKS,
+    };
   }
 };

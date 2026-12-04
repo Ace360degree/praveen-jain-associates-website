@@ -50,13 +50,29 @@ export function Footer() {
             <p className="mt-4 text-xs sm:text-sm leading-relaxed text-white/70 max-w-sm">
               Trusted Chartered Accountants helping businesses and individuals with tax, GST, MCA and financial compliance across India.
             </p>
-            <div className="mt-5 flex gap-2">
-              {[Linkedin, Instagram, Facebook, Youtube].map((Icon, i) => (
-                <a key={i} href="#" aria-label="Social media" className="h-9 w-9 rounded-full bg-white/10 hover:bg-brand flex items-center justify-center transition-colors">
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+            {publicSettings && (
+              <div className="mt-5 flex gap-2">
+                {([
+                  { name: "LinkedIn", Icon: Linkedin, href: publicSettings.social.linkedin },
+                  { name: "Instagram", Icon: Instagram, href: publicSettings.social.instagram },
+                  { name: "Facebook", Icon: Facebook, href: publicSettings.social.facebook },
+                  { name: "YouTube", Icon: Youtube, href: publicSettings.social.youtube },
+                ] as const)
+                  .filter(({ href }) => href !== "")
+                  .map(({ name, Icon, href }) => (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={name}
+                      className="h-9 w-9 rounded-full bg-white/10 hover:bg-brand flex items-center justify-center transition-colors"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  ))}
+              </div>
+            )}
           </div>
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
             {([

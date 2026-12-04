@@ -1,4 +1,5 @@
 import type { PublicContactSettings } from "@/types/contactPage";
+import type { PublicSocialLinks } from "@/types/socialLinks";
 
 export interface PublicBrandingSettings {
   site_name: string;
@@ -18,6 +19,7 @@ export interface PublicBrandingSettings {
 export interface PublicSiteSettings {
   contact: PublicContactSettings;
   branding: PublicBrandingSettings;
+  social: PublicSocialLinks;
 }
 
 export const DEFAULT_PUBLIC_BRANDING_SETTINGS: PublicBrandingSettings = {
