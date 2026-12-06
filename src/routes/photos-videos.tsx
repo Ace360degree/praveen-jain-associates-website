@@ -4,9 +4,6 @@ import { Header } from "@/components/site/Header";
 import { Footer, FloatingWhatsApp } from "@/components/site/Footer";
 import { getCMSPhotosVideosPage } from "@/services/cmsApi";
 import type { PhotosVideosContent, PhotosVideosItem } from "@/types/photosVideos";
-import capraveenjain from "@/assets/capraveenjain.webp";
-import staff from "@/assets/staff.webp";
-import outsideoffice from "@/assets/outsideoffice.webp";
 
 const DEFAULT_PHOTOS_VIDEOS_CONTENT: PhotosVideosContent = {
   heading: "Photos & Videos",
@@ -17,7 +14,7 @@ const DEFAULT_PHOTOS_VIDEOS_CONTENT: PhotosVideosContent = {
       kind: "photo",
       title: "CA Praveen Jain",
       caption: "Founder & Lead Consultant",
-      src: capraveenjain,
+      src: "/cms-media/capraveenjain.webp",
       altText: "CA Praveen Jain"
     },
     {
@@ -25,7 +22,7 @@ const DEFAULT_PHOTOS_VIDEOS_CONTENT: PhotosVideosContent = {
       kind: "photo",
       title: "Our Team",
       caption: "Our team of professionals at work.",
-      src: staff,
+      src: "/cms-media/staff.webp",
       altText: "Praveen J & Associates team in the office"
     },
     {
@@ -33,7 +30,7 @@ const DEFAULT_PHOTOS_VIDEOS_CONTENT: PhotosVideosContent = {
       kind: "photo",
       title: "Our Office",
       caption: "Visit us at our Mumbai office.",
-      src: outsideoffice,
+      src: "/cms-media/outsideoffice.webp",
       altText: "Praveen J & Associates office"
     },
     {

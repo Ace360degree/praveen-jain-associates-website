@@ -185,6 +185,7 @@ export function CoreServices({ content }: { content?: HomepageDataByType["coreSe
 }
 
 export function BusinessPackages({ content }: { content?: HomepageDataByType["businessPackages"] } = {}) {
+  const defaultBenefits = ["Cost-effective", "Dedicated CA support", "Timely filings"];
   const defaultPackages = [
     "Proprietorship Packages",
     "Partnership Firm Packages",
@@ -192,9 +193,19 @@ export function BusinessPackages({ content }: { content?: HomepageDataByType["bu
     "Private Limited Packages",
   ];
   const packages = content?.packages;
-  const benefits = content
-    ? [...new Set(content.packages.flatMap((item) => item.benefits))].slice(0, 3)
-    : ["Cost-effective", "Dedicated CA support", "Timely filings"];
+  const packageBenefits = content?.packages.flatMap((item) =>
+    typeof item === "string" ? [] : item.benefits
+  ) ?? [];
+  const benefits = packageBenefits.length > 0
+    ? [...new Set(packageBenefits)].slice(0, 3)
+    : defaultBenefits;
+  const firstPackage = packages?.[0];
+  const callToActionTarget = typeof firstPackage === "string"
+    ? "#packages"
+    : firstPackage?.ctaTarget ?? "#packages";
+  const callToActionLabel = typeof firstPackage === "string"
+    ? "View All Packages"
+    : firstPackage?.ctaText ?? "View All Packages";
   return (
     <section className="py-12 sm:py-24 bg-white border-y border-border">
       <div className="container mx-auto px-4 max-w-5xl text-center">
@@ -250,10 +261,10 @@ export function BusinessPackages({ content }: { content?: HomepageDataByType["bu
         </div>
 
         <a
-          href={packages?.[0]?.ctaTarget ?? "#packages"}
+          href={callToActionTarget}
           className="mt-6 sm:mt-8 inline-flex h-11 sm:h-12 items-center justify-center rounded-full bg-gradient-red px-6 sm:px-8 text-xs sm:text-sm font-bold text-white shadow-soft hover:shadow-lg transition-transform hover:-translate-y-0.5 w-full sm:w-auto max-w-xs text-center"
         >
-          {packages?.[0]?.ctaText ?? "View All Packages"}
+          {callToActionLabel}
         </a>
       </div>
     </section>

@@ -33,10 +33,12 @@ export interface HomepagePackage {
   ctaTarget: string;
 }
 
+export type HomepagePackageItem = HomepagePackage | string;
+
 export interface HomepageDataByType {
   hero: HeroHomepageContent;
   coreServices: { heading: string; groups: HomepageServiceGroup[] };
-  businessPackages: { heading: string; description: string; packages: HomepagePackage[] };
+  businessPackages: { heading: string; description: string; packages: HomepagePackageItem[] };
   whyChooseUs: {
     heading: string;
     description: string;
@@ -155,12 +157,13 @@ const isValidSectionData = (type: HomepageSectionType, value: unknown): value is
       return isNonEmptyText(value.heading) &&
         isNonEmptyText(value.description) &&
         Array.isArray(value.packages) &&
-        value.packages.every((item) => isRecord(item) &&
-          isNonEmptyText(item.name) &&
-          isNonEmptyText(item.description) &&
-          isTextArray(item.benefits) &&
-          isNonEmptyText(item.ctaText) &&
-          isSafeTarget(item.ctaTarget));
+        value.packages.every((item) => isNonEmptyText(item) ||
+          (isRecord(item) &&
+            isNonEmptyText(item.name) &&
+            isNonEmptyText(item.description) &&
+            isTextArray(item.benefits) &&
+            isNonEmptyText(item.ctaText) &&
+            isSafeTarget(item.ctaTarget)));
     case 'whyChooseUs':
       return isNonEmptyText(value.heading) &&
         isNonEmptyText(value.description) &&
