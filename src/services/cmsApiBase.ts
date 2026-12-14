@@ -1,10 +1,24 @@
-const configuredApiBase = import.meta.env.VITE_CMS_API_URL?.trim().replace(/\/+$/, "");
+type RuntimeProcess = {
+  env?: Record<string, string | undefined>;
+};
 
-if (import.meta.env.PROD) {
-  if (!configuredApiBase) {
-    throw new Error("VITE_CMS_API_URL must be configured for production deployments.");
-  }
+const runtimeProcess = import.meta.env.SSR
+  ? (globalThis as typeof globalThis & { process?: RuntimeProcess }).process
+  : undefined;
+const runtimeApiBase = runtimeProcess?.env?.VITE_CMS_API_URL?.trim();
+const configuredApiBase = (runtimeApiBase || import.meta.env.VITE_CMS_API_URL?.trim())?.replace(
+  /\/+$/,
+  "",
+);
+const isVercelRuntime = Boolean(runtimeProcess?.env?.VERCEL || runtimeProcess?.env?.VERCEL_ENV);
 
+if (!configuredApiBase && (!import.meta.env.DEV || isVercelRuntime)) {
+  throw new Error(
+    "[cms] VITE_CMS_API_URL is missing from this production/Preview build. Configure a public HTTPS CMS API URL ending in /api in Vercel.",
+  );
+}
+
+if (configuredApiBase && !import.meta.env.DEV) {
   let parsedApiBase: URL;
   try {
     parsedApiBase = new URL(configuredApiBase);
@@ -26,3 +40,9 @@ if (import.meta.env.PROD) {
 }
 
 export const CMS_API_BASE = configuredApiBase || "http://localhost:5001/api";
+
+export const getCMSApiEndpoint = (endpoint: string): URL => {
+  const url = new URL(`${CMS_API_BASE}/${endpoint.replace(/^\/+/, "")}`);
+  console.info(`[cms] Request target: ${url.hostname}${url.pathname}`);
+  return url;
+};

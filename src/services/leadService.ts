@@ -1,4 +1,4 @@
-import { CMS_API_BASE } from "./cmsApiBase";
+import { getCMSApiEndpoint } from "./cmsApiBase";
 
 export interface LeadData {
   name: string;
@@ -53,13 +53,24 @@ export const submitLead = async (data: LeadData) => {
       utm_content: sessionStorage.getItem("utm_content") || "",
     };
 
-    const response = await fetch(`${CMS_API_BASE}/enquiries`, {
+    const endpoint = getCMSApiEndpoint("enquiries");
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
     });
+
+    if (response.redirected) {
+      console.error(
+        `[cms] Lead API request to ${endpoint.hostname}${endpoint.pathname} was redirected.`,
+      );
+    } else if (!response.ok) {
+      console.error(
+        `[cms] Lead API request to ${endpoint.hostname}${endpoint.pathname} failed with HTTP ${response.status}.`,
+      );
+    }
 
     const result = await response.json();
     return { success: response.ok, ...result };

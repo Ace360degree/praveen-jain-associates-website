@@ -40,7 +40,7 @@ Footer social links (LinkedIn, Instagram, Facebook, and YouTube) use the approve
 
 ### Production CMS API configuration
 
-This React website does not connect directly to MySQL. Configure the public `VITE_CMS_API_URL` build variable to the deployed Admin API URL ending in `/api`, for example `https://<admin-api-domain>/api`. Production requires an absolute HTTPS URL and stops with a clear configuration error if it is missing or invalid. Never place database credentials in this frontend project. Local development defaults to `http://localhost:5001/api`.
+This React website does not connect directly to MySQL. Configure `VITE_CMS_API_URL` in the Vercel Preview and Production environments to the deployed Admin API URL ending in `/api`, for example `https://<admin-api-domain>/api`. Vite embeds this value in browser bundles at build time; the SSR runtime also checks its server environment. Both Preview and Production require an absolute HTTPS URL and stop with a clear configuration error if it is missing or invalid. The CMS API must be reachable without a Vercel login redirect for the Website's public requests. Never place database credentials or API bypass tokens in this frontend project. Local Vite development alone defaults to `http://localhost:5001/api`.
 
 ## Related Repositories
 
