@@ -6,6 +6,9 @@ import {
   type PublicContactSettings,
 } from "@/types/contactPage";
 import { isValidCMSPrivacyPolicy, type CMSPrivacyPolicy } from "@/types/privacyPolicy";
+import { isValidCMSTermsConditions, type CMSTermsConditions } from "@/types/termsConditions";
+import { isValidCMSDisclaimer, type CMSDisclaimer } from "@/types/disclaimer";
+import { isValidCMSCompanyPolicies, type CMSCompanyPolicies } from "@/types/companyPolicies";
 import { isValidCMSPhotosVideosPage, type CMSPhotosVideosPage } from "@/types/photosVideos";
 import {
   isValidCMSConsultationPage,
@@ -160,6 +163,45 @@ export const getCMSPrivacyPolicy = async (): Promise<CMSPrivacyPolicy | null> =>
   }
   if (!isValidCMSPrivacyPolicy(page)) {
     logCMSValidationFailure('privacy-policy');
+    return null;
+  }
+  return page;
+};
+
+export const getCMSTermsConditions = async (): Promise<CMSTermsConditions | null> => {
+  const page = await getCMSPageBySlug('terms-and-conditions');
+  if (!page) {
+    logCMSPageFallback('terms-and-conditions');
+    return null;
+  }
+  if (!isValidCMSTermsConditions(page)) {
+    logCMSValidationFailure('terms-and-conditions');
+    return null;
+  }
+  return page;
+};
+
+export const getCMSDisclaimer = async (): Promise<CMSDisclaimer | null> => {
+  const page = await getCMSPageBySlug('disclaimer');
+  if (!page) {
+    logCMSPageFallback('disclaimer');
+    return null;
+  }
+  if (!isValidCMSDisclaimer(page)) {
+    logCMSValidationFailure('disclaimer');
+    return null;
+  }
+  return page;
+};
+
+export const getCMSCompanyPolicies = async (): Promise<CMSCompanyPolicies | null> => {
+  const page = await getCMSPageBySlug('company-policies');
+  if (!page) {
+    logCMSPageFallback('company-policies');
+    return null;
+  }
+  if (!isValidCMSCompanyPolicies(page)) {
+    logCMSValidationFailure('company-policies');
     return null;
   }
   return page;
