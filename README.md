@@ -44,6 +44,8 @@ Footer social links (LinkedIn, Instagram, Facebook, and YouTube) use the approve
 
 This React website does not connect directly to MySQL. Configure `VITE_CMS_API_URL` in the Vercel Preview and Production environments to the deployed Admin API URL ending in `/api`, for example `https://<admin-api-domain>/api`. Vite embeds this value in browser bundles at build time; the SSR runtime also checks its server environment. Both Preview and Production require an absolute HTTPS URL and stop with a clear configuration error if it is missing or invalid. The CMS API must be reachable without a Vercel login redirect for the Website's public requests. Never place database credentials or API bypass tokens in this frontend project. Local Vite development alone defaults to `http://localhost:5001/api`.
 
+Set this variable on the **Website's** Vercel project, not only on the Admin project, and ensure its Preview scope includes `feature/new-website-deployment` (including any branch-specific override). For Preview, point it to the Admin branch's public deployment URL with `/api` appended. Vercel environment changes do not update deployments that have already been built; redeploy after changing the value. If a deployment returns an SSR 500, inspect its Runtime Logs for `[ssr] Server entry failed` and the underlying CMS API configuration error.
+
 ## Related Repositories
 
 - Admin Panel – `praveen-jain-associates-admin`
