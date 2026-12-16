@@ -7,8 +7,10 @@ import { CONSULTATION_SERVICES } from "@/data/consultationServices";
 import { COMPLIANCE_BUNDLES } from "@/data/compliancePackages";
 import { ConsultationModal } from "@/components/site/ConsultationModal";
 import { HEADER_MENU } from "@/data/navigationMenu";
+import { getCMSPageSectionHref, type CMSPageSectionId } from "@/data/cmsPageSections";
 import { DEFAULT_PUBLIC_BRANDING_SETTINGS } from "@/types/branding";
 import { useCMSPublicSettings } from "@/hooks/useCMSPublicSettings";
+import { useCMSSectionPages } from "@/hooks/useCMSSectionPages";
 function Link({ to, params, ...props }: { to: string; params?: Record<string, string | number>;[key: string]: any }) {
   let href = to;
   if (params) {
@@ -19,7 +21,15 @@ function Link({ to, params, ...props }: { to: string; params?: Record<string, st
   return <a href={href} {...props} />;
 }
 
-
+const HEADER_SECTION_IDS: Record<string, CMSPageSectionId> = {
+  "Income Tax": "income-tax",
+  GST: "gst",
+  "TDS & TCS": "tds-tcs",
+  "Accounting & Audit": "accounting-audit",
+  "Bank Loan": "bank-loan",
+  "MCA / ROC": "mca-roc",
+  Registrations: "registrations",
+};
 
 /* ─── Desktop mega-flyout item ──────────────────────────────────────────── */
 function DesktopMenuItem({ entry, isRightSide }: { entry: typeof HEADER_MENU[0]; isRightSide?: boolean }) {
@@ -179,7 +189,27 @@ export function Header() {
   const [consultOpen, setConsultOpen] = useState(false);
   const [compOpen, setCompOpen] = useState(false);
   const { data: publicSettings } = useCMSPublicSettings();
+  const { data: cmsSectionPages = [] } = useCMSSectionPages();
   const branding = publicSettings?.branding ?? DEFAULT_PUBLIC_BRANDING_SETTINGS;
+  const headerMenu = HEADER_MENU.map((entry) => {
+    const section = HEADER_SECTION_IDS[entry.title];
+    if (!section) return entry;
+    return {
+      ...entry,
+      groups: [
+        ...entry.groups,
+        ...cmsSectionPages
+          .filter((page) => page.section === section)
+          .map((page) => ({
+            title: page.title,
+            href: getCMSPageSectionHref(page.section, page.slug),
+            items: [],
+          })),
+      ],
+    };
+  });
+  const consultationPages = cmsSectionPages.filter((page) => page.section === "consultation");
+  const compliancePages = cmsSectionPages.filter((page) => page.section === "compliance");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -209,8 +239,8 @@ export function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-0.5 flex-wrap">
-          {HEADER_MENU.map((entry, idx) => (
-            <DesktopMenuItem key={entry.title} entry={entry} isRightSide={idx >= HEADER_MENU.length - 3} />
+          {headerMenu.map((entry, idx) => (
+            <DesktopMenuItem key={entry.title} entry={entry} isRightSide={idx >= headerMenu.length - 3} />
           ))}
 
           {/* Consultation dropdown (existing) */}
@@ -229,6 +259,11 @@ export function Header() {
                 {CONSULTATION_SERVICES.map((s) => (
                   <Link key={s.slug} to="/consultation/$slug" params={{ slug: s.slug }} className="block px-4 py-2 text-sm text-foreground/80 hover:bg-muted hover:text-brand transition-colors truncate">
                     {s.title}
+                  </Link>
+                ))}
+                {consultationPages.map((page) => (
+                  <Link key={page.id} to={getCMSPageSectionHref(page.section, page.slug)} className="block px-4 py-2 text-sm text-foreground/80 hover:bg-muted hover:text-brand transition-colors truncate">
+                    {page.title}
                   </Link>
                 ))}
               </div>
@@ -251,6 +286,11 @@ export function Header() {
                 {COMPLIANCE_BUNDLES.map((s) => (
                   <Link key={s.slug} to="/compliance/$slug" params={{ slug: s.slug }} className="block px-4 py-2 text-sm text-foreground/80 hover:bg-muted hover:text-brand transition-colors truncate">
                     {s.title}
+                  </Link>
+                ))}
+                {compliancePages.map((page) => (
+                  <Link key={page.id} to={getCMSPageSectionHref(page.section, page.slug)} className="block px-4 py-2 text-sm text-foreground/80 hover:bg-muted hover:text-brand transition-colors truncate">
+                    {page.title}
                   </Link>
                 ))}
               </div>
@@ -282,7 +322,7 @@ export function Header() {
       {mobileOpen && (
         <div className="lg:hidden border-t bg-background max-h-[80vh] overflow-y-auto">
           <div className="container mx-auto px-4 py-3 flex flex-col">
-            {HEADER_MENU.map((entry) => (
+            {headerMenu.map((entry) => (
               <MobileMenuItem key={entry.title} entry={entry} onClose={() => setMobileOpen(false)} />
             ))}
 
@@ -301,6 +341,11 @@ export function Header() {
                     {s.title}
                   </Link>
                 ))}
+                {consultationPages.map((page) => (
+                  <Link key={page.id} to={getCMSPageSectionHref(page.section, page.slug)} onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-foreground/80">
+                    {page.title}
+                  </Link>
+                ))}
               </div>
             )}
 
@@ -317,6 +362,11 @@ export function Header() {
                 {COMPLIANCE_BUNDLES.map((s) => (
                   <Link key={s.slug} to="/compliance/$slug" params={{ slug: s.slug }} onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-foreground/80">
                     {s.title}
+                  </Link>
+                ))}
+                {compliancePages.map((page) => (
+                  <Link key={page.id} to={getCMSPageSectionHref(page.section, page.slug)} onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-foreground/80">
+                    {page.title}
                   </Link>
                 ))}
               </div>

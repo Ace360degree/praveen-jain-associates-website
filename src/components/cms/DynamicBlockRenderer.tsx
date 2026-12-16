@@ -21,20 +21,22 @@ interface DynamicBlockRendererProps {
     id: string;
     type: "hero" | "problems" | "whatIs" | "whoFor" | "benefits" | "process" | "documents" | "trust" | "faqs" | "moreKeywords" | "finalCta" | "features" | "cta" | string;
     data: any;
+    visibility?: boolean;
   }>;
   pageTitle: string;
 }
 
 export const DynamicBlockRenderer: React.FC<DynamicBlockRendererProps> = ({ blocks, pageTitle }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const visibleBlocks = blocks?.filter((block) => block.visibility !== false) || [];
 
-  if (!blocks || blocks.length === 0) {
+  if (visibleBlocks.length === 0) {
     return null;
   }
 
   return (
     <div className="w-full min-h-screen bg-white text-ink">
-      {blocks.map((block) => {
+      {visibleBlocks.map((block) => {
         switch (block.type) {
           // 1. HERO SECTION
           case "hero":

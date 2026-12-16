@@ -23,7 +23,15 @@ import {
   DEFAULT_PUBLIC_SOCIAL_LINKS,
   normalizePublicSocialLinks,
 } from "@/types/socialLinks";
+import { isCMSPageSectionId, type CMSPageSectionId } from "@/data/cmsPageSections";
 import { getCMSApiEndpoint } from "./cmsApiBase";
+
+export interface CMSSectionPage {
+  id: number | string;
+  title: string;
+  slug: string;
+  section: CMSPageSectionId;
+}
 
 export interface CMSPageBlock {
   id: string;
@@ -121,6 +129,49 @@ export const getCMSPageBySlug = async (slug: string): Promise<CMSPage | null> =>
   } catch (error) {
     console.error(`[cms] Page API request for '${slug}' failed before a response was received:`, error);
     return null;
+  }
+};
+
+export const getCMSSectionPages = async (): Promise<CMSSectionPage[]> => {
+  try {
+    const response = await fetch(getCMSApiEndpoint("pages/sections"), { cache: "no-store" });
+    if (response.redirected) {
+      console.error(
+        "[cms] Section pages API request was redirected; check the API URL and Preview access settings.",
+      );
+      return [];
+    }
+    if (!response.ok) {
+      console.error(`[cms] Section pages API failed with HTTP ${response.status}.`);
+      return [];
+    }
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      console.error("[cms] Section pages API returned a non-JSON response.");
+      return [];
+    }
+
+    const data: unknown = await response.json();
+    if (!Array.isArray(data)) {
+      console.error("[cms] Section pages API returned an invalid response.");
+      return [];
+    }
+
+    return data.filter((page): page is CMSSectionPage =>
+      Boolean(
+        page &&
+        typeof page === "object" &&
+        (typeof page.id === "number" || typeof page.id === "string") &&
+        typeof page.title === "string" &&
+        page.title.trim() &&
+        typeof page.slug === "string" &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug) &&
+        typeof page.section === "string" &&
+        isCMSPageSectionId(page.section),
+      ),
+    );
+  } catch (error) {
+    console.error("[cms] Section pages API request failed before a response was received:", error);
+    return [];
   }
 };
 
